@@ -22,7 +22,8 @@ import com.tambo360.app.feature.costs.presentation.components.ExpenseHistorySect
 
 @Composable
 fun CostContent(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    goToAddNewCost : () -> Unit
 ) {
     val scrollState = rememberScrollState()
     Column(
@@ -59,7 +60,7 @@ fun CostContent(
         Spacer(modifier = Modifier.height(24.dp))
 
         ExpenseHistorySection(
-            onNewCostClick = {}
+            onNewCostClick = goToAddNewCost
         ) {
             ExpenseHistoryItem(
                 description = "Compra balanceado alta proteína (20 tn)",

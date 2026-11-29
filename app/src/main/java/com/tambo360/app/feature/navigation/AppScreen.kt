@@ -12,6 +12,9 @@ data object ProductionRoute
 data object CostsRoute
 
 @Serializable
+data object NewCostsRoute
+
+@Serializable
 data object AiRoute
 
 @Serializable
