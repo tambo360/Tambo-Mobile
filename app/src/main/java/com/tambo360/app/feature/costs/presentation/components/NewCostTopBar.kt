@@ -39,7 +39,7 @@ fun NewCostTopBar(
                 modifier = Modifier.size(32.dp)
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_back),
+                    painter = painterResource(R.drawable.ic_arrow_back),
                     contentDescription = "",
                     tint = Color(0xFF0F1216),
                     modifier = Modifier.size(24.dp)
