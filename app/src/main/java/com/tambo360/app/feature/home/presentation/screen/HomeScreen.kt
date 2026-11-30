@@ -12,6 +12,7 @@ import androidx.navigation.NavHostController
 import com.tambo360.app.core.ui.components.MyTopBar
 import com.tambo360.app.feature.home.presentation.content.HomeContent
 import com.tambo360.app.feature.home.presentation.viewmodel.HomeViewModel
+import com.tambo360.app.feature.navigation.NotificationRoute
 
 @Composable
 fun HomeScreen(
@@ -22,7 +23,11 @@ fun HomeScreen(
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
-            MyTopBar(onNotificationClick = {})
+            MyTopBar(
+                onNotificationClick = {
+                    navController.navigate(NotificationRoute)
+                }
+            )
         }
     ) { innerPadding ->
         HomeContent(

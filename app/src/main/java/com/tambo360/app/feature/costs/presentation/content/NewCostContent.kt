@@ -45,6 +45,7 @@ fun NewCostContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 12.dp)
+                .weight(1f)
         ) {
             Spacer(modifier = Modifier.height(10.dp))
             NewCostForm(
@@ -67,12 +68,11 @@ fun NewCostContent(
             )
             Spacer(modifier = Modifier.height(20.dp))
             CostInfo()
-            Spacer(modifier = Modifier.weight(1f))
-            NewCostBottom(
-                onCancelClick = onCancelClick,
-                onConfirmClick = onConfirmClick,
-                isConfirmEnabled = uiState.isFormValid
-            )
         }
+        NewCostBottom(
+            onCancelClick = onCancelClick,
+            onConfirmClick = onConfirmClick,
+            isConfirmEnabled = uiState.isFormValid
+        )
     }
 }
