@@ -3,6 +3,7 @@ package com.tambo360.app.feature.onboarding.data.repository
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.tambo360.app.feature.onboarding.domain.repository.OrganizationStorage
+import com.tambo360.app.feature.onboarding.presentation.util.EstablishmentConstants
 import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton
@@ -20,6 +21,7 @@ class OrganizationStorageImpl @Inject constructor(
         private const val KEY_PROVINCIA = "provincia"
         private const val KEY_USER_NAME = "user_name"
         private const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
+        private const val KEY_ESTABLISHMENT_STEP = "establishment_step"
     }
 
     override fun saveIds(idEst: String, idOrg: String) {
@@ -73,6 +75,19 @@ class OrganizationStorageImpl @Inject constructor(
 
     override fun isOnboardingCompleted(): Boolean =
         prefs.getBoolean(KEY_ONBOARDING_COMPLETED, false)
+
+    override fun saveEstablishmentStep(step: Int) {
+        prefs.edit {
+            putInt(KEY_ESTABLISHMENT_STEP, step)
+        }
+    }
+
+    override fun getEstablishmentStep(): Int {
+        if (!getIdOrg().isNullOrBlank() && !getIdEst().isNullOrBlank()) {
+            return EstablishmentConstants.CREATED
+        }
+        return prefs.getInt(KEY_ESTABLISHMENT_STEP, EstablishmentConstants.WELCOME)
+    }
 
     override fun clear() {
         prefs.edit { clear() }

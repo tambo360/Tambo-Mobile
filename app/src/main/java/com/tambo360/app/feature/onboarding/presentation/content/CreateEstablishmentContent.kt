@@ -58,15 +58,7 @@ fun CreateEstablishmentContent(
     viewModel: OnboardingViewModel = hiltViewModel()
 ) {
     val scrollState = rememberScrollState()
-    var currentStep by remember { mutableIntStateOf(EstablishmentConstants.WELCOME) }
     val state by viewModel.uiState.collectAsState()
-    LaunchedEffect(state) {
-        state.data?.let {
-            if (it.success) {
-                currentStep = EstablishmentConstants.CREATED
-            }
-        }
-    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -96,10 +88,10 @@ fun CreateEstablishmentContent(
                         .padding(horizontal = 18.dp, vertical = 24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    when (currentStep) {
+                    when (state.establishmentStep) {
                         EstablishmentConstants.WELCOME -> {
                             WelcomeStep(
-                                onGoToCreate = { currentStep = EstablishmentConstants.CREATE }
+                                onGoToCreate = { viewModel.onGoToCreate() }
                             )
                         }
 

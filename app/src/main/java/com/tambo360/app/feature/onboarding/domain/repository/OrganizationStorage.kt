@@ -14,4 +14,6 @@ interface OrganizationStorage {
     fun clear()
     fun setOnboardingCompleted(completed: Boolean)
     fun isOnboardingCompleted(): Boolean
+    fun saveEstablishmentStep(step: Int)
+    fun getEstablishmentStep(): Int
 }

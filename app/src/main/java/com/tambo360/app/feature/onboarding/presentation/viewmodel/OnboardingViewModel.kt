@@ -11,6 +11,7 @@ import com.tambo360.app.feature.onboarding.domain.repository.OnboardingRepositor
 import com.tambo360.app.feature.onboarding.domain.repository.OrganizationStorage
 import com.tambo360.app.feature.onboarding.presentation.content.ConfigStep
 import com.tambo360.app.feature.onboarding.presentation.content.ProductionStatus
+import com.tambo360.app.feature.onboarding.presentation.util.EstablishmentConstants
 import com.tambo360.app.feature.onboarding.presentation.util.GeorefProvider
 import com.tambo360.app.feature.onboarding.presentation.util.Provincia
 import com.tambo360.app.feature.onboarding.presentation.util.QuestionnaireBuilderUtil
@@ -34,7 +35,9 @@ class OnboardingViewModel @Inject constructor(
     private val orgStorage: OrganizationStorage
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(OnboardingUiState())
+    private val _uiState = MutableStateFlow(OnboardingUiState(
+        establishmentStep = orgStorage.getEstablishmentStep()
+    ))
     val uiState get() = _uiState.asStateFlow()
 
     fun createOrganization(name: String) {
@@ -49,7 +52,14 @@ class OnboardingViewModel @Inject constructor(
                         idOrg = orgData.idOrganizacion
                     )
                     orgStorage.saveName(orgData.nombre)
-                    _uiState.update { it.copy(loading = false, data = result.data) }
+                    orgStorage.saveEstablishmentStep(EstablishmentConstants.CREATED)
+                    _uiState.update {
+                        it.copy(
+                            loading = false,
+                            data = result.data,
+                            establishmentStep = EstablishmentConstants.CREATED
+                        )
+                    }
                 }
 
                 is NetworkResult.Failed -> {
@@ -58,6 +68,10 @@ class OnboardingViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    fun onGoToCreate() {
+        _uiState.update { it.copy(establishmentStep = EstablishmentConstants.CREATE) }
     }
 
     fun submitQuestionnaire(request: QuestionnaireRequest) {

@@ -7,6 +7,7 @@ import com.tambo360.app.feature.onboarding.domain.model.QuestionnaireResult
 import com.tambo360.app.feature.onboarding.presentation.content.ConfigStep
 import com.tambo360.app.feature.onboarding.presentation.content.ProductionStatus
 import com.tambo360.app.feature.onboarding.presentation.util.ArgentinaProvincias
+import com.tambo360.app.feature.onboarding.presentation.util.EstablishmentConstants
 import com.tambo360.app.feature.onboarding.presentation.util.LocalidadDto
 import com.tambo360.app.feature.onboarding.presentation.util.Provincia
 
@@ -55,7 +56,7 @@ data class OnboardingUiState(
     val provincias: List<Provincia> = ArgentinaProvincias.lista,
     val localidades: List<LocalidadDto> = emptyList(),
     val selectedProvincia: Provincia? = null,
-
+    val establishmentStep: Int = EstablishmentConstants.WELCOME,
     val currentStep: ConfigStep = ConfigStep.LOCATION,
     val formData: QuestionnaireFormData = QuestionnaireFormData()
 ) {
