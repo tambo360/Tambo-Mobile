@@ -1,35 +1,10 @@
 package com.tambo360.app.core.util
 
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
+import java.math.BigDecimal
 import java.text.NumberFormat
 import java.util.Locale
 
 private val arLocale: Locale = Locale.forLanguageTag("es-AR")
-
-fun formatNumber(value: Double): String {
-    val formatter = NumberFormat.getNumberInstance(arLocale).apply {
-        minimumFractionDigits = 0
-        maximumFractionDigits = 2
-    }
-    return formatter.format(value)
-}
-
-fun formatCurrency(value: Double): String {
-    val formatter = NumberFormat.getNumberInstance(arLocale).apply {
-        minimumFractionDigits = 2
-        maximumFractionDigits = 2
-    }
-    return "$${formatter.format(value)}"
-}
-
-fun formatCompactCurrency(value: Double): String {
-    return when {
-        value >= 1_000_000 -> "$${formatNumber(value / 1_000_000)}M"
-        value >= 1_000 -> "$${formatNumber(value / 1_000)}K"
-        else -> "$${formatNumber(value)}"
-    }
-}
 
 fun String.capitalizeFirst(): String =
     replaceFirstChar { if (it.isLowerCase()) it.titlecase(arLocale) else it.toString() }
@@ -50,11 +25,10 @@ fun formatLoteUnit(unidad: String): String {
     }
 }
 
-fun formatFullCurrency(amount: Number): String {
-    val symbols = DecimalFormatSymbols(Locale("es", "AR")).apply {
-        groupingSeparator = '.'
-        decimalSeparator = ','
-    }
-    val formatter = DecimalFormat("$#,##0.##########", symbols)
-    return formatter.format(amount)
+fun Double?.toCleanString(default: String = "0"): String {
+    if (this == null) return default
+    if (this == 0.0) return "0"
+    return BigDecimal.valueOf(this)
+        .stripTrailingZeros()
+        .toPlainString()
 }

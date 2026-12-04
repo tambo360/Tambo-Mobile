@@ -31,28 +31,34 @@ object HomeDataMapper {
     fun mapToEntity(domain: CurrentMonthSummary): CurrentMonthSummaryEntity {
         return CurrentMonthSummaryEntity(
             id = 1,
-            actualLeches = domain.actualLeches,
-            actualQuesos = domain.actualQuesos,
+            actualLitros = domain.actualLitros,
             actualMermas = domain.actualMermas,
             actualCostos = domain.actualCostos,
-            variacionLeches = domain.variacionLeches,
-            variacionQuesos = domain.variacionQuesos,
+            actualLitrosLibres = domain.actualLitrosLibres,
+            actualPrecioMercado = domain.actualPrecioMercado,
+            precioMercadoMes = domain.precioMercadoMes,
+            precioMercadoAnio = domain.precioMercadoAnio,
+            variacionLitros = domain.variacionLitros,
             variacionMermas = domain.variacionMermas,
             variacionCostos = domain.variacionCostos,
+            variacionPrecioMercado = domain.variacionPrecioMercado,
             mesPrevio = domain.mesPrevio
         )
     }
 
     fun mapToDomain(entity: CurrentMonthSummaryEntity): CurrentMonthSummary {
         return CurrentMonthSummary(
-            actualLeches = entity.actualLeches,
-            actualQuesos = entity.actualQuesos,
+            actualLitros = entity.actualLitros,
             actualMermas = entity.actualMermas,
             actualCostos = entity.actualCostos,
-            variacionLeches = entity.variacionLeches,
-            variacionQuesos = entity.variacionQuesos,
+            actualLitrosLibres = entity.actualLitrosLibres,
+            actualPrecioMercado = entity.actualPrecioMercado,
+            precioMercadoMes = entity.precioMercadoMes,
+            precioMercadoAnio = entity.precioMercadoAnio,
+            variacionLitros = entity.variacionLitros,
             variacionMermas = entity.variacionMermas,
             variacionCostos = entity.variacionCostos,
+            variacionPrecioMercado = entity.variacionPrecioMercado,
             mesPrevio = entity.mesPrevio
         )
     }

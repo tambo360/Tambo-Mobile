@@ -7,14 +7,17 @@ object CurrentMonthSummaryMapper {
 
     fun CurrentMonthSummaryResponse.toDomain(): CurrentMonthSummary {
         return CurrentMonthSummary(
-            actualLeches = data.actual.leches,
-            actualQuesos = data.actual.quesos,
+            actualLitros = data.actual.litros,
             actualMermas = data.actual.mermas,
             actualCostos = data.actual.costos,
-            variacionLeches = data.variaciones.leches,
-            variacionQuesos = data.variaciones.quesos,
+            actualLitrosLibres = data.actual.litrosLibres,
+            actualPrecioMercado = data.actual.precioMercado?.precio,
+            precioMercadoMes = data.actual.precioMercado?.mes,
+            precioMercadoAnio = data.actual.precioMercado?.anio,
+            variacionLitros = data.variaciones.litros,
             variacionMermas = data.variaciones.mermas,
             variacionCostos = data.variaciones.costos,
+            variacionPrecioMercado = data.variaciones.precioMercado,
             mesPrevio = data.mesPrevio
         )
     }

@@ -97,34 +97,6 @@ class MainViewModel @Inject constructor(
         }
         launch {
             when (
-                val result = homeRepository.syncFreeLiters(
-                    idOrganizacion = idOrganizacion,
-                    idEstablecimiento = idEstablecimiento
-                )
-            ) {
-                is NetworkResult.Success -> {}
-                is NetworkResult.Failed -> {
-                    val cleanMessage = JsonUtils.getErrorMessage(result.message)
-                    _uiState.update { it.copy(syncError = cleanMessage) }
-                }
-            }
-        }
-        launch {
-            when (
-                val result = homeRepository.syncMarketPrice(
-                    idOrganizacion = idOrganizacion,
-                    idEstablecimiento = idEstablecimiento
-                )
-            ) {
-                is NetworkResult.Success -> {}
-                is NetworkResult.Failed -> {
-                    val cleanMessage = JsonUtils.getErrorMessage(result.message)
-                    _uiState.update { it.copy(syncError = cleanMessage) }
-                }
-            }
-        }
-        launch {
-            when (
                 val result = homeRepository.syncDashboardChart(
                     idOrganizacion = idOrganizacion,
                     idEstablecimiento = idEstablecimiento,

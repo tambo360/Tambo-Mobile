@@ -126,21 +126,27 @@ private fun MetricCard(
             lineHeight = 20.sp,
             maxLines = 1
         )
-        Text(
-            text = value,
-            color = Color(0xFF0F1216),
-            fontSize = 14.sp,
-            fontWeight = FontWeight.W700,
-            lineHeight = 32.sp,
-            maxLines = 1,
-            softWrap = false,
-            overflow = TextOverflow.Ellipsis,
-            onTextLayout = { result ->
-                if (result.hasVisualOverflow && valueFontSize > 10.sp) {
-                    valueFontSize = (valueFontSize.value - 1f).coerceAtLeast(10f).sp
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp)
+        ) {
+            Text(
+                text = value,
+                color = Color(0xFF0F1216),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.W700,
+                lineHeight = 32.sp,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+                onTextLayout = { result ->
+                    if (result.hasVisualOverflow && valueFontSize > 10.sp) {
+                        valueFontSize = (valueFontSize.value - 1f).coerceAtLeast(10f).sp
+                    }
                 }
-            }
-        )
+            )
+        }
     }
 }
 

@@ -18,15 +18,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tambo360.app.core.util.capitalizeFirst
-import com.tambo360.app.core.util.formatCompactCurrency
-import com.tambo360.app.core.util.formatCurrency
-import com.tambo360.app.core.util.formatFullCurrency
-import com.tambo360.app.core.util.formatNumber
+import com.tambo360.app.core.util.toCleanString
 import com.tambo360.app.feature.home.presentation.components.DashboardSection
 import com.tambo360.app.feature.home.presentation.components.ProductionChartSection
 import com.tambo360.app.feature.home.presentation.components.TodayProduction
 import com.tambo360.app.feature.home.presentation.viewmodel.HomeUiState
-import java.math.BigDecimal
 
 @Composable
 fun HomeContent(
@@ -36,18 +32,6 @@ fun HomeContent(
 ) {
     val scrollState = rememberScrollState()
     val summary = uiState.currentMonthSummary
-    val litrosTotalesText = summary?.let { formatNumber(it.actualLeches) } ?: "--"
-    val mermaText = summary?.let { "${formatNumber(it.actualMermas)} L" } ?: "--"
-    val freeLiters = uiState.freeLiters
-    val costosTotalesText = if (summary != null || freeLiters != null) {
-        val totalCostos = BigDecimal.valueOf(summary?.actualCostos ?: 0.0)
-            .add(BigDecimal.valueOf(freeLiters?.costosGenerales ?: 0.0))
-        formatFullCurrency(totalCostos)
-    } else {
-        "--"
-    }
-    val litrosLibresText = freeLiters?.let { "${formatNumber(it.litrosLibres)} L" } ?: "--"
-    val precioMercadoText = uiState.marketPrice?.let { formatCurrency(it.precioLitro) } ?: "--"
     val produccionPoints = uiState.lechesCantidadChart?.resultado.orEmpty()
     val mermasPoints = uiState.lechesMermasChart?.resultado.orEmpty()
 
@@ -91,11 +75,11 @@ fun HomeContent(
         )
         Spacer(modifier = Modifier.height(5.dp))
         DashboardSection(
-            litrosTotales = litrosTotalesText,
-            merma = mermaText,
-            costosTotales = costosTotalesText,
-            litrosLibres = litrosLibresText,
-            precioMercadoHoy = precioMercadoText
+            litrosTotales = summary?.actualLitros.toCleanString(),
+            merma = summary?.actualMermas.toCleanString(),
+            costosTotales = summary?.actualCostos.toCleanString(),
+            litrosLibres = "${summary?.actualLitrosLibres.toCleanString()} L",
+            precioMercadoHoy = "$${summary?.actualPrecioMercado.toCleanString()}"
         )
         Spacer(modifier = Modifier.height(20.dp))
         Text(
